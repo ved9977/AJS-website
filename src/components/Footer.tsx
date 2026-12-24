@@ -1,7 +1,7 @@
 import { MessageCircle } from 'lucide-react';
 import { IMAGES } from '../data/seedData';
 import type { PageRoute } from '../types';
-import { buildWhatsAppUrl, WHATSAPP_CONTACTS } from '../lib/validation';
+import { buildWhatsAppUrl, INFRA_SECONDARY_PHONE, WHATSAPP_CONTACTS } from '../lib/validation';
 
 interface FooterProps {
   onNavigate: (route: PageRoute) => void;
@@ -33,7 +33,7 @@ export function Footer({ onNavigate }: FooterProps) {
               contracting work and practical software solutions.
             </p>
             <div className="text-xs text-slate-400 space-y-1 pt-1">
-              <div>Office: Pune, Maharashtra</div>
+              <div>J-311, Mega Center, Hadapsar, Pune 411028</div>
               <div>Serving Pune &amp; nearby areas</div>
             </div>
           </div>
@@ -47,7 +47,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   onClick={() => onNavigate('veltriq')}
                   className="hover:text-sky-400 transition-colors cursor-pointer text-left"
                 >
-                  ASJ Veltriq Technologies
+                  ASJ Veltriq Technologies Pvt Ltd
                 </button>
               </li>
               <li>
@@ -92,15 +92,6 @@ export function Footer({ onNavigate }: FooterProps) {
                   Contact Us
                 </button>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('admin')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  Admin Portal
-                </button>
-              </li>
             </ul>
           </div>
 
@@ -117,7 +108,7 @@ export function Footer({ onNavigate }: FooterProps) {
               >
                 <div>
                   <div className="text-white font-medium group-hover:text-sky-300 transition-colors">
-                    ASJ Veltriq Technologies
+                    ASJ Veltriq Technologies Pvt Ltd
                   </div>
                   <div className="text-xs text-slate-400 tabular-nums">
                     {WHATSAPP_CONTACTS.veltriq.display}
@@ -137,7 +128,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     ASJ Infraprojects
                   </div>
                   <div className="text-xs text-slate-400 tabular-nums">
-                    {WHATSAPP_CONTACTS.infra.display}
+                    {WHATSAPP_CONTACTS.infra.display} · {INFRA_SECONDARY_PHONE.display}
                   </div>
                 </div>
                 <MessageCircle className="w-4 h-4 text-orange-400 shrink-0" />
@@ -148,10 +139,19 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
           <div>© {new Date().getFullYear()} ASJ Group. All rights reserved.</div>
-          <div className="flex items-center gap-4">
-            <span>contact@asjgroup.in</span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a href="mailto:sale@asjgroup.co.in" className="hover:text-slate-300 transition-colors">
+              sale@asjgroup.co.in
+            </a>
             <span aria-hidden="true">·</span>
-            <span>Pune, Maharashtra</span>
+            <a
+              href="mailto:a.s.j.infraprojects9@gmail.com"
+              className="hover:text-slate-300 transition-colors"
+            >
+              a.s.j.infraprojects9@gmail.com
+            </a>
+            <span aria-hidden="true">·</span>
+            <span>J-311, Mega Center, Hadapsar, Pune 411028</span>
           </div>
         </div>
       </div>

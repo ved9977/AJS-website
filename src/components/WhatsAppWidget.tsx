@@ -42,7 +42,7 @@ export function WhatsAppWidget({ theme }: WhatsAppWidgetProps) {
               rel="noopener noreferrer"
               className="block p-3 border border-slate-200 hover:border-sky-600 hover:bg-sky-50/50 transition-colors"
             >
-              <div className="text-xs font-semibold text-sky-800">ASJ Veltriq Technologies</div>
+              <div className="text-xs font-semibold text-sky-800">ASJ Veltriq Technologies Pvt Ltd</div>
               <div className="text-xs text-slate-500 mt-0.5 tabular-nums">
                 Software &amp; ERP · {WHATSAPP_CONTACTS.veltriq.display}
               </div>

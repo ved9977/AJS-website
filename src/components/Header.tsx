@@ -102,8 +102,16 @@ export function Header({ route, theme, onNavigate, onPrimaryAction }: HeaderProp
         {/* Zone 2: Concise single-line navigation links with integrated business switcher dropdown */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7"
+          className="hidden md:flex items-center gap-6"
         >
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className={`${navLinkBase} ${route === 'home' ? activeNavClass : 'text-slate-600 hover:text-slate-900'}`}
+          >
+            Home
+          </button>
+
           <button
             type="button"
             onClick={() => onNavigate('about')}
@@ -169,7 +177,7 @@ export function Header({ route, theme, onNavigate, onPrimaryAction }: HeaderProp
                   <Cpu className="w-4 h-4 mt-0.5 text-sky-700 shrink-0" />
                   <div>
                     <div className="text-sm font-semibold text-slate-900">
-                      ASJ Veltriq Technologies
+                      ASJ Veltriq Technologies Pvt Ltd
                     </div>
                     <div className="text-xs text-slate-500">
                       Software, ERP, cloud & digital systems
@@ -215,14 +223,6 @@ export function Header({ route, theme, onNavigate, onPrimaryAction }: HeaderProp
           >
             Contact
           </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('admin')}
-            className={`${navLinkBase} ${route === 'admin' ? activeNavClass : 'text-slate-600 hover:text-slate-900'}`}
-          >
-            Admin
-          </button>
         </nav>
 
         {/* Zone 3: Single primary action button */}
@@ -252,12 +252,11 @@ export function Header({ route, theme, onNavigate, onPrimaryAction }: HeaderProp
         <div className="md:hidden bg-white border-t border-slate-200 px-5 py-4 space-y-1">
           {[
             { id: 'home' as PageRoute, label: 'ASJ Group Home' },
-            { id: 'veltriq' as PageRoute, label: 'ASJ Veltriq Technologies' },
+            { id: 'veltriq' as PageRoute, label: 'ASJ Veltriq Technologies Pvt Ltd' },
             { id: 'infra' as PageRoute, label: 'ASJ Infraprojects' },
             { id: 'about' as PageRoute, label: 'About ASJ Group' },
             { id: 'careers' as PageRoute, label: 'Careers' },
             { id: 'contact' as PageRoute, label: 'Contact Us' },
-            { id: 'admin' as PageRoute, label: 'Admin Portal' },
           ].map((item) => (
             <button
               key={item.id}

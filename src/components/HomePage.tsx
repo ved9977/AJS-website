@@ -32,7 +32,7 @@ export function HomePage({
         className="relative w-full min-h-[calc(100svh-4rem)] lg:h-[calc(100svh-4rem)] lg:min-h-[600px] lg:max-h-[880px] flex flex-col lg:flex-row overflow-hidden bg-slate-950"
         onMouseLeave={() => setHoveredSide('none')}
       >
-        {/* Left Side: ASJ Veltriq Technologies */}
+        {/* Left Side: ASJ Veltriq Technologies Pvt Ltd */}
         <button
           type="button"
           onClick={() => onNavigate('veltriq')}
@@ -42,11 +42,11 @@ export function HomePage({
           style={{
             flexGrow: hoveredSide === 'veltriq' ? 1.38 : hoveredSide === 'infra' ? 0.72 : 1,
           }}
-          className="split-panel relative flex-1 min-h-[340px] lg:min-h-0 flex flex-col justify-end text-left p-8 sm:p-12 lg:p-14 lg:pr-24 overflow-hidden cursor-pointer focus-visible:outline-offset-[-4px] focus-visible:outline-sky-400"
+          className="split-panel relative flex-1 min-h-[340px] lg:min-h-0 flex flex-col justify-end text-left p-8 sm:p-12 lg:p-14 overflow-hidden cursor-pointer focus-visible:outline-offset-[-4px] focus-visible:outline-sky-400"
         >
           <img
             src={IMAGES.heroVeltriq}
-            alt="ASJ Veltriq Technologies cloud engineering atrium"
+            alt="ASJ Veltriq Technologies Pvt Ltd cloud engineering atrium"
             referrerPolicy="no-referrer"
             className="split-panel-img absolute inset-0 w-full h-full object-cover"
           />
@@ -57,7 +57,7 @@ export function HomePage({
               Technology Division
             </div>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.08] text-balance">
-              ASJ Veltriq Technologies
+              ASJ Veltriq Technologies Pvt Ltd
             </h1>
             <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed max-w-sm">
               Enterprise software, school and college ERP, cloud computing, IT networking, and
@@ -84,13 +84,13 @@ export function HomePage({
           style={{
             flexGrow: hoveredSide === 'infra' ? 1.38 : hoveredSide === 'veltriq' ? 0.72 : 1,
           }}
-          className="split-panel relative flex-1 min-h-[340px] lg:min-h-0 flex flex-col justify-end lg:items-end lg:text-right text-left p-8 sm:p-12 lg:p-14 lg:pl-24 overflow-hidden cursor-pointer focus-visible:outline-offset-[-4px] focus-visible:outline-orange-400"
+          className="split-panel relative flex-1 min-h-[340px] lg:min-h-0 flex flex-col justify-end lg:items-end lg:text-right text-left p-8 sm:p-12 lg:p-14 overflow-hidden cursor-pointer focus-visible:outline-offset-[-4px] focus-visible:outline-orange-400"
         >
           <img
             src={IMAGES.heroInfra}
-            alt="ASJ Infraprojects active building and site development work"
+            alt="ASJ Infraprojects JCB excavator and road roller on site"
             referrerPolicy="no-referrer"
-            className="split-panel-img absolute inset-0 w-full h-full object-cover"
+            className="split-panel-img absolute inset-0 w-full h-full object-cover object-[70%_center]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/92 via-zinc-900/55 to-zinc-950/35" />
 
@@ -111,23 +111,6 @@ export function HomePage({
             </div>
           </div>
         </button>
-
-        {/* Centre ASJ Group Brand Emblem & Tagline */}
-        <div className="pointer-events-none lg:absolute lg:inset-0 flex items-center justify-center z-30 py-6 lg:py-0 bg-slate-950 lg:bg-transparent order-first lg:order-none">
-          <div className="bg-white/95 backdrop-blur-md border border-slate-200/80 px-7 py-5 text-center shadow-2xl max-w-[300px]">
-            <div className="relative w-[176px] h-[72px] mx-auto overflow-hidden flex items-center justify-center mb-2.5">
-              <img
-                src={IMAGES.logo}
-                alt="ASJ Group"
-                referrerPolicy="no-referrer"
-                className="w-[166%] max-w-none shrink-0 mix-blend-multiply pointer-events-none select-none"
-              />
-            </div>
-            <p className="text-xs font-medium text-slate-700 leading-snug text-balance">
-              Building Infrastructure. Powering Innovation.
-            </p>
-          </div>
-        </div>
       </section>
 
       {/* 2. About ASJ Group */}

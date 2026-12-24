@@ -77,19 +77,24 @@ export function validateEnquiryInput(input: EnquiryFormInput): string | null {
 
 export const WHATSAPP_CONTACTS = {
   veltriq: {
-    label: 'ASJ Veltriq Technologies',
-    number: '919829010101',
-    display: '+91 98290 10101',
+    label: 'ASJ Veltriq Technologies Pvt Ltd',
+    number: '917776081234',
+    display: '+91 7776081234',
     defaultText:
-      'Hello ASJ Veltriq Technologies, I would like to discuss software development, ERP, or cloud solutions.',
+      'Hello ASJ Veltriq Technologies Pvt Ltd, I would like to discuss software development, ERP, or cloud solutions.',
   },
   infra: {
     label: 'ASJ Infraprojects',
-    number: '919829020202',
-    display: '+91 98290 20202',
+    number: '917776081234',
+    display: '+91 7776081234',
     defaultText:
       'Hello ASJ Infraprojects, I would like to request a quotation or discuss a civil contracting project.',
   },
+} as const;
+
+export const INFRA_SECONDARY_PHONE = {
+  href: 'tel:+919561017811',
+  display: '+91 9561017811',
 } as const;
 
 export function buildWhatsAppUrl(

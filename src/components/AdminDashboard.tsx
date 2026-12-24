@@ -292,7 +292,7 @@ export function AdminDashboard({ onCatalogChanged }: AdminDashboardProps) {
           <div>
             <h1 className="font-display text-2xl font-bold text-slate-900 capitalize">{tab}</h1>
             <div className="text-xs text-slate-500 mt-0.5">
-              Firestore-backed management across ASJ Veltriq Technologies and ASJ Infraprojects
+              Firestore-backed management across ASJ Veltriq Technologies Pvt Ltd and ASJ Infraprojects
             </div>
           </div>
           <div className="flex items-center gap-2">

@@ -5,6 +5,7 @@ import {
   buildWhatsAppUrl,
   getEffectiveDivision,
   getRoutingDestination,
+  INFRA_SECONDARY_PHONE,
   validateEnquiryInput,
   WHATSAPP_CONTACTS,
 } from '../lib/validation';
@@ -220,7 +221,7 @@ export function SmartEnquiryForm({
             className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 text-slate-900"
           >
             <option value="group">ASJ Group Corporate</option>
-            <option value="veltriq">ASJ Veltriq Technologies</option>
+            <option value="veltriq">ASJ Veltriq Technologies Pvt Ltd</option>
             <option value="infra">ASJ Infraprojects</option>
           </select>
         </div>
@@ -360,7 +361,7 @@ export function ContactPage({ prefill }: ContactPageProps) {
           </div>
           <div className="lg:col-span-5 text-[15px] text-slate-300 leading-relaxed">
             Our smart enquiry system automatically routes software demos to ASJ Veltriq
-            Technologies and contracting quotations to ASJ Infraprojects.
+            Technologies Pvt Ltd and contracting quotations to ASJ Infraprojects.
           </div>
         </div>
       </section>
@@ -376,15 +377,21 @@ export function ContactPage({ prefill }: ContactPageProps) {
 
           <div className="lg:col-span-5 space-y-8 lg:pt-12">
             <div className="border-t border-slate-200 pt-6 space-y-3">
-              <div className="text-xs font-semibold text-sky-700">ASJ Veltriq Technologies</div>
-              <div className="text-sm text-slate-700 flex items-center gap-2.5">
+              <div className="text-xs font-semibold text-sky-700">ASJ Veltriq Technologies Pvt Ltd</div>
+              <a
+                href="mailto:sale@asjgroup.co.in"
+                className="text-sm text-slate-700 hover:text-sky-800 flex items-center gap-2.5 transition-colors"
+              >
                 <Mail className="w-4 h-4 text-slate-400 shrink-0" />
-                <span>veltriq@asjgroup.in</span>
-              </div>
-              <div className="text-sm text-slate-700 flex items-center gap-2.5 tabular-nums">
+                <span>sale@asjgroup.co.in</span>
+              </a>
+              <a
+                href="tel:+917776081234"
+                className="text-sm text-slate-700 hover:text-sky-800 flex items-center gap-2.5 tabular-nums transition-colors"
+              >
                 <Phone className="w-4 h-4 text-slate-400 shrink-0" />
                 <span>{WHATSAPP_CONTACTS.veltriq.display}</span>
-              </div>
+              </a>
               <a
                 href={buildWhatsAppUrl('veltriq')}
                 target="_blank"
@@ -398,14 +405,27 @@ export function ContactPage({ prefill }: ContactPageProps) {
 
             <div className="border-t border-slate-200 pt-6 space-y-3">
               <div className="text-xs font-semibold text-orange-700">ASJ Infraprojects</div>
-              <div className="text-sm text-slate-700 flex items-center gap-2.5">
+              <a
+                href="mailto:a.s.j.infraprojects9@gmail.com"
+                className="text-sm text-slate-700 hover:text-orange-800 flex items-center gap-2.5 transition-colors"
+              >
                 <Mail className="w-4 h-4 text-slate-400 shrink-0" />
-                <span>infra@asjgroup.in</span>
-              </div>
-              <div className="text-sm text-slate-700 flex items-center gap-2.5 tabular-nums">
+                <span>a.s.j.infraprojects9@gmail.com</span>
+              </a>
+              <a
+                href="tel:+917776081234"
+                className="text-sm text-slate-700 hover:text-orange-800 flex items-center gap-2.5 tabular-nums transition-colors"
+              >
                 <Phone className="w-4 h-4 text-slate-400 shrink-0" />
                 <span>{WHATSAPP_CONTACTS.infra.display}</span>
-              </div>
+              </a>
+              <a
+                href={INFRA_SECONDARY_PHONE.href}
+                className="text-sm text-slate-700 hover:text-orange-800 flex items-center gap-2.5 tabular-nums transition-colors"
+              >
+                <Phone className="w-4 h-4 text-slate-400 shrink-0" />
+                <span>{INFRA_SECONDARY_PHONE.display}</span>
+              </a>
               <a
                 href={buildWhatsAppUrl('infra')}
                 target="_blank"
@@ -423,7 +443,7 @@ export function ContactPage({ prefill }: ContactPageProps) {
                 <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-medium text-slate-900">Pune Office</div>
-                  <div>Pune, Maharashtra — Serving Pune &amp; nearby areas</div>
+                  <div>J-311, Mega Center, Hadapsar, Pune 411028</div>
                 </div>
               </div>
             </div>

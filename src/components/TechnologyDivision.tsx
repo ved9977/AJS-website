@@ -54,7 +54,7 @@ export function TechnologyDivision({
       <section className="relative bg-slate-950 text-white overflow-hidden">
         <img
           src={IMAGES.heroVeltriq}
-          alt="ASJ Veltriq Technologies office team"
+          alt="ASJ Veltriq Technologies Pvt Ltd office team"
           referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover opacity-55"
         />
@@ -66,7 +66,7 @@ export function TechnologyDivision({
               ASJ Group · Technology Division
             </div>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-balance">
-              ASJ Veltriq Technologies
+              ASJ Veltriq Technologies Pvt Ltd
             </h1>
             <p className="text-base sm:text-lg text-sky-100/90 leading-relaxed max-w-xl">
               Practical websites, school and college ERP software, cloud setup, and friendly IT
@@ -106,7 +106,7 @@ export function TechnologyDivision({
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-2 text-sky-950 font-medium">
             <span className="text-sky-700">Active Division:</span>
-            <span>ASJ Veltriq Technologies</span>
+            <span>ASJ Veltriq Technologies Pvt Ltd</span>
           </div>
           <div className="flex items-center gap-5">
             <button
@@ -361,7 +361,7 @@ export function TechnologyDivision({
             <div className="md:w-2/5 p-6 sm:p-8 flex flex-col justify-between gap-6 overflow-y-auto">
               <div className="space-y-3">
                 <div className="text-xs font-medium text-sky-700">
-                  ASJ Veltriq Technologies · {activePoster.category}
+                  ASJ Veltriq Technologies Pvt Ltd · {activePoster.category}
                 </div>
                 <h3
                   id="poster-lightbox-title"
@@ -393,7 +393,7 @@ export function TechnologyDivision({
                 <a
                   href={buildWhatsAppUrl(
                     'veltriq',
-                    `Hello ASJ Veltriq Technologies, I am interested in ${activePoster.title}.`,
+                    `Hello ASJ Veltriq Technologies Pvt Ltd, I am interested in ${activePoster.title}.`,
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

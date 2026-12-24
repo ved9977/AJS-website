@@ -4,7 +4,7 @@ import type { GalleryPhoto, JobOpening, ProjectItem, ServiceItem } from '../type
 export const IMAGES = {
   logo: '/assets/aistudio/Main_2x_eaabfb50.png',
   heroVeltriq: '/src/assets/images/tech_small_office_team_1798023508898.jpg',
-  heroInfra: '/assets/aistudio/fd4432c2a557a7bedb137a95cda0f867_13e55654.jpg',
+  heroInfra: '/assets/aistudio/ChatGPT_Image_Dec_24__2026__03_17_25_PM_42f1f4ca.png',
   infraRoadWork: '/assets/aistudio/9b74ff4a6b639de709767e7db2a7ced6_41bc7bbc.jpg',
   techCampusErp: '/assets/aistudio/a9d0dba972db96ed36692097a64850d7_0c9d5d5e.jpg',
   techCloudNetwork: '/assets/aistudio/aaa5933e469a6b31483f7162e2a9d4dd_2b42d923.jpg',
@@ -20,7 +20,7 @@ export interface ShowcaseMediaItem {
   imageUrl: string;
 }
 
-// Verified user-provided ASJ Veltriq Technologies artwork
+// Verified user-provided ASJ Veltriq Technologies Pvt Ltd artwork
 export const VELTRIQ_SHOWCASE_MEDIA: ShowcaseMediaItem[] = [
   {
     id: 'vt-web-design',
@@ -167,14 +167,14 @@ export const IMAGE_PRESETS = [
     url: m.imageUrl,
     division: 'infra' as const,
   })),
-  { label: 'Building & Site Development', url: IMAGES.heroInfra, division: 'infra' as const },
+  { label: 'Excavation & Road Work', url: IMAGES.heroInfra, division: 'infra' as const },
   { label: 'Local Road Paving', url: IMAGES.infraRoadWork, division: 'infra' as const },
   { label: 'Steel Welding Workshop', url: IMAGES.infraCommercialTower, division: 'infra' as const },
   { label: 'Plot Excavation Work', url: IMAGES.infraMachinery, division: 'infra' as const },
 ];
 
 export const SEED_SERVICES: ServiceItem[] = [
-  // ASJ Veltriq Technologies (6 core offerings)
+  // ASJ Veltriq Technologies Pvt Ltd (6 core offerings)
   {
     id: 'srv-veltriq-01',
     division: 'veltriq',
@@ -586,62 +586,55 @@ export const CORE_VALUES = [
 
 export const LEADERSHIP = [
   {
-    initials: 'AS',
-    name: 'Arvind Singhania',
+    initials: 'SJ',
+    name: 'Sunil Jagtap',
     role: 'Founder — ASJ Group',
-    tenure: 'Since 2016',
+    tenure: 'Since 2021',
     bio: 'Started ASJ Infraprojects to handle honest local excavation, road, and fabrication jobs, and later expanded into technology under ASJ Group.',
   },
   {
-    initials: 'VM',
-    name: 'Vedant Meena',
-    role: 'Head — ASJ Veltriq Technologies',
-    tenure: 'Technology Team',
-    bio: 'Leads website building, school and college ERP rollouts, cloud setup, and practical IT support for local clients.',
+    initials: 'AJ',
+    name: 'Akshay Jagtap',
+    role: 'Head — ASJ Veltriq Technologies Pvt Ltd',
+    tenure: 'Legal & Technology Team',
+    bio: 'Oversees legal affairs and leads website building, school and college ERP rollouts, cloud setup, and practical IT support for local clients.',
   },
   {
-    initials: 'RK',
-    name: 'Rajeshwari Kulkarni',
+    initials: 'AJ',
+    name: 'Akash Jagtap',
     role: 'Operations Lead — ASJ Infraprojects',
     tenure: 'Site & Workshop Team',
     bio: 'Looks after daily site supervision, excavation, demolition clearing, road rolling, and welding workshop jobs.',
-  },
-  {
-    initials: 'ND',
-    name: 'Nikhil Deshmukh',
-    role: 'Accounts & Client Support',
-    tenure: 'ASJ Group',
-    bio: 'Manages quotations, billing, vendor coordination, and day-to-day support for customers across both businesses.',
   },
 ];
 
 export const JOURNEY_MILESTONES = [
   {
-    year: '2016',
+    year: '2021',
     title: 'Started ASJ Infraprojects',
     detail:
       'Began as a local contracting team taking up excavation, earthworks, and small demolition jobs around Pune, Maharashtra.',
   },
   {
-    year: '2019',
+    year: '2023',
     title: 'Expanded Into Road & Welding Work',
     detail:
       'Added road leveling, drainage fitting, bitumen/concrete paving, and custom steel fabrication and welded shed works.',
   },
   {
-    year: '2021',
-    title: 'Started ASJ Veltriq Technologies',
+    year: '2026',
+    title: 'Started ASJ Veltriq Technologies Pvt Ltd',
     detail:
       'Launched our technology arm to help local schools, colleges, and small businesses move online with websites, ERP, and software.',
   },
   {
-    year: '2023',
+    year: '2026',
     title: 'Brought Both Under ASJ Group',
     detail:
       'Organized both businesses under one simple parent name so clients can work directly with the right team.',
   },
   {
-    year: '2025',
+    year: '2026',
     title: 'Steady Local Growth',
     detail:
       'Completed road, site clearing, and fabrication works along with website, ERP, and IT support projects for repeat clients.',

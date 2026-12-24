@@ -23,7 +23,7 @@ export function ProjectModal({ project, onClose, onEnquire }: ProjectModalProps)
   if (!project) return null;
 
   const isTech = project.division === 'veltriq';
-  const divisionLabel = isTech ? 'ASJ Veltriq Technologies' : 'ASJ Infraprojects';
+  const divisionLabel = isTech ? 'ASJ Veltriq Technologies Pvt Ltd' : 'ASJ Infraprojects';
   const accentBtn = isTech
     ? 'bg-sky-700 hover:bg-sky-800 text-white'
     : 'bg-orange-600 hover:bg-orange-700 text-white';

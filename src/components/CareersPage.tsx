@@ -18,7 +18,7 @@ export function CareersPage({ jobs, onApply }: CareersPageProps) {
 
   const getDivisionName = (d: GroupDivisionKey) =>
     d === 'veltriq'
-      ? 'ASJ Veltriq Technologies'
+      ? 'ASJ Veltriq Technologies Pvt Ltd'
       : d === 'infra'
         ? 'ASJ Infraprojects'
         : 'ASJ Group Corporate';

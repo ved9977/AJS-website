@@ -68,9 +68,9 @@ export function InfrastructureDivision({
       <section className="relative bg-zinc-950 text-white overflow-hidden">
         <img
           src={IMAGES.heroInfra}
-          alt="ASJ Infraprojects construction and site development work"
+          alt="ASJ Infraprojects JCB excavator and road roller on site"
           referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover opacity-55"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-55"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/82 to-orange-950/35" />
 

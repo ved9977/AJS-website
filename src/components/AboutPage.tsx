@@ -19,7 +19,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </h1>
           </div>
           <div className="lg:col-span-5 text-[15px] text-slate-300 leading-relaxed">
-            Started in 2016, ASJ Group is a growing, founder-run business bringing together
+            Started in 2021, ASJ Group is a growing, founder-run business bringing together
             practical contracting work and dependable digital services under one name.
           </div>
         </div>
@@ -47,7 +47,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <p className="text-[15px] text-slate-600 leading-relaxed">
               Through ASJ Infraprojects we deliver excavation and earthworks, demolition works,
               road works and site development, and fabrication and welded structures safely. Through
-              ASJ Veltriq Technologies we equip schools, colleges, and enterprises with reliable
+              ASJ Veltriq Technologies Pvt Ltd we equip schools, colleges, and enterprises with reliable
               cloud, ERP, and IT infrastructure.
             </p>
           </div>
@@ -64,7 +64,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {LEADERSHIP.map((leader) => (
               <div
                 key={leader.name}
@@ -91,14 +91,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="max-w-xl mb-14">
             <div className="text-xs font-medium text-slate-500 mb-3">Our Journey</div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              A decade of steady corporate expansion.
+              Steady growth across infrastructure and technology.
             </h2>
           </div>
 
           <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
             {JOURNEY_MILESTONES.map((step) => (
               <div
-                key={step.year}
+                key={`${step.year}-${step.title}`}
                 className="grid grid-cols-1 md:grid-cols-12 gap-4 py-7 items-baseline"
               >
                 <div className="md:col-span-2 font-mono-tabular text-xl font-bold text-slate-900">
@@ -125,7 +125,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             className="text-left p-8 bg-sky-950 text-white hover:bg-sky-900 transition-colors cursor-pointer group"
           >
             <div className="text-xs text-cyan-300 mb-2">Technology Division</div>
-            <div className="font-display text-2xl font-bold mb-3">ASJ Veltriq Technologies</div>
+            <div className="font-display text-2xl font-bold mb-3">ASJ Veltriq Technologies Pvt Ltd</div>
             <div className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300">
               <span>Explore Technology</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
