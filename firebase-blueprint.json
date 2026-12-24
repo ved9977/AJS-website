@@ -1,0 +1,358 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator account registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified administrator email address."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Administrator display name."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "editor"],
+          "description": "Role level within ASJ Group portal."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Division service offering displayed on ASJ Veltriq Technologies or ASJ Infraprojects.",
+      "type": "object",
+      "properties": {
+        "division": {
+          "type": "string",
+          "enum": ["veltriq", "infra"],
+          "description": "Owning ASJ Group business division."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Display sequence number."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Service title."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500,
+          "description": "Plain-language service overview."
+        },
+        "capabilities": {
+          "type": "array",
+          "description": "Bounded list of up to 8 key capability points."
+        },
+        "metricLabel": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional outcome metric label."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "draft"],
+          "description": "Publication status."
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of admin who created this record."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["division", "order", "title", "summary", "capabilities", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "Portfolio project or case study for either business division.",
+      "type": "object",
+      "properties": {
+        "division": {
+          "type": "string",
+          "enum": ["veltriq", "infra"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "client": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phase": {
+          "type": "string",
+          "enum": ["ongoing", "completed"]
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "metric": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["division", "title", "client", "location", "category", "phase", "year", "metric", "summary", "featured", "createdBy", "createdAt", "updatedAt"]
+    },
+    "JobOpening": {
+      "title": "JobOpening",
+      "description": "Open career role across ASJ Group, Veltriq Technologies, or Infraprojects.",
+      "type": "object",
+      "properties": {
+        "division": {
+          "type": "string",
+          "enum": ["group", "veltriq", "infra"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "workMode": {
+          "type": "string",
+          "enum": ["On-site", "Hybrid", "Remote"]
+        },
+        "experience": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "closed"]
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["division", "title", "department", "location", "workMode", "experience", "summary", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "GalleryPhoto": {
+      "title": "GalleryPhoto",
+      "description": "Project photograph entry managed in the admin dashboard.",
+      "type": "object",
+      "properties": {
+        "division": {
+          "type": "string",
+          "enum": ["veltriq", "infra"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["division", "title", "caption", "location", "category", "imageUrl", "year", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "PII-protected business enquiry routed automatically to the target division desk.",
+      "type": "object",
+      "properties": {
+        "division": {
+          "type": "string",
+          "enum": ["group", "veltriq", "infra"]
+        },
+        "enquiryType": {
+          "type": "string",
+          "enum": ["Software Demo", "Project Quotation", "General Enquiry", "Career Application", "Partnership"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "routedTo": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "in-review", "responded", "archived"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["division", "enquiryType", "name", "email", "message", "routedTo", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Registry of authorized portal administrators."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Publicly viewable service catalog managed by administrators."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "Publicly viewable portfolio projects managed by administrators."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobOpening" },
+      "description": "Publicly viewable career openings managed by administrators."
+    },
+    "/gallery/{photoId}": {
+      "schema": { "$ref": "#/entities/GalleryPhoto" },
+      "description": "Publicly viewable photo gallery managed by administrators."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Write-only for public visitors; read/list/update/delete restricted strictly to verified administrators."
+    }
+  }
+}

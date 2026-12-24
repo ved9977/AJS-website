@@ -1,0 +1,280 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'vedantmeena9977@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isNonEmptyString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidEmail(val) {
+      return val is string && val.size() >= 5 && val.size() <= 160 && val.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    function isValidDivision(val) {
+      return val in ['veltriq', 'infra'];
+    }
+
+    function isValidGroupDivision(val) {
+      return val in ['group', 'veltriq', 'infra'];
+    }
+
+    function isValidCapabilities(list) {
+      return list is list
+        && list.size() <= 8
+        && (list.size() == 0 || (list[0] is string && list[0].size() <= 160));
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt'])
+        && isValidEmail(data.email)
+        && isOptionalString(data, 'displayName', 120)
+        && data.role in ['super_admin', 'editor']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidService(data) {
+      return data.keys().hasAll(['division', 'order', 'title', 'summary', 'capabilities', 'status', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['division', 'order', 'title', 'summary', 'capabilities', 'metricLabel', 'status', 'createdBy', 'createdAt', 'updatedAt'])
+        && isValidDivision(data.division)
+        && data.order is int && data.order >= 0 && data.order <= 999
+        && isNonEmptyString(data.title, 3, 120)
+        && isNonEmptyString(data.summary, 10, 500)
+        && isValidCapabilities(data.capabilities)
+        && isOptionalString(data, 'metricLabel', 120)
+        && data.status in ['active', 'draft']
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['division', 'title', 'client', 'location', 'category', 'phase', 'year', 'metric', 'summary', 'featured', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['division', 'title', 'client', 'location', 'category', 'phase', 'year', 'metric', 'summary', 'imageUrl', 'featured', 'createdBy', 'createdAt', 'updatedAt'])
+        && isValidDivision(data.division)
+        && isNonEmptyString(data.title, 3, 140)
+        && isNonEmptyString(data.client, 2, 120)
+        && isNonEmptyString(data.location, 2, 120)
+        && isNonEmptyString(data.category, 2, 80)
+        && data.phase in ['ongoing', 'completed']
+        && isNonEmptyString(data.year, 4, 16)
+        && isNonEmptyString(data.metric, 1, 120)
+        && isNonEmptyString(data.summary, 10, 600)
+        && isOptionalString(data, 'imageUrl', 500)
+        && data.featured is bool
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidJob(data) {
+      return data.keys().hasAll(['division', 'title', 'department', 'location', 'workMode', 'experience', 'summary', 'status', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['division', 'title', 'department', 'location', 'workMode', 'experience', 'summary', 'status', 'createdBy', 'createdAt', 'updatedAt'])
+        && isValidGroupDivision(data.division)
+        && isNonEmptyString(data.title, 3, 140)
+        && isNonEmptyString(data.department, 2, 80)
+        && isNonEmptyString(data.location, 2, 120)
+        && data.workMode in ['On-site', 'Hybrid', 'Remote']
+        && isNonEmptyString(data.experience, 1, 60)
+        && isNonEmptyString(data.summary, 10, 500)
+        && data.status in ['open', 'closed']
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryPhoto(data) {
+      return data.keys().hasAll(['division', 'title', 'caption', 'location', 'category', 'imageUrl', 'year', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['division', 'title', 'caption', 'location', 'category', 'imageUrl', 'year', 'createdBy', 'createdAt', 'updatedAt'])
+        && isValidDivision(data.division)
+        && isNonEmptyString(data.title, 3, 140)
+        && isNonEmptyString(data.caption, 1, 300)
+        && isNonEmptyString(data.location, 2, 120)
+        && isNonEmptyString(data.category, 2, 80)
+        && isNonEmptyString(data.imageUrl, 5, 500)
+        && isNonEmptyString(data.year, 4, 16)
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll(['division', 'enquiryType', 'name', 'email', 'message', 'routedTo', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['division', 'enquiryType', 'name', 'email', 'phone', 'organization', 'subject', 'message', 'routedTo', 'status', 'notes', 'createdAt', 'updatedAt'])
+        && isValidGroupDivision(data.division)
+        && data.enquiryType in ['Software Demo', 'Project Quotation', 'General Enquiry', 'Career Application', 'Partnership']
+        && isNonEmptyString(data.name, 2, 120)
+        && isValidEmail(data.email)
+        && isOptionalString(data, 'phone', 32)
+        && isOptionalString(data, 'organization', 140)
+        && isOptionalString(data, 'subject', 180)
+        && isNonEmptyString(data.message, 10, 2000)
+        && isNonEmptyString(data.routedTo, 2, 120)
+        && data.status in ['new', 'in-review', 'responded', 'archived']
+        && isOptionalString(data, 'notes', 1000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Admin Registry: Read self or admin; only bootstrapped super-admin can manage
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isVerifiedUser() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isBootstrappedAdmin()
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(userId)
+        && isValidAdminUser(incoming())
+        && isBootstrappedAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role']);
+      allow delete: if isValidId(userId) && isBootstrappedAdmin();
+    }
+
+    // Services Catalog: Public read, Admin write
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if resource.data.status == 'active' || isAdmin();
+      allow create: if isValidId(serviceId)
+        && isAdmin()
+        && isValidService(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidService(incoming())
+        && isValidId(serviceId)
+        && isAdmin()
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['division', 'order', 'title', 'summary', 'capabilities', 'metricLabel', 'status', 'updatedAt']);
+      allow delete: if isValidId(serviceId) && isAdmin();
+    }
+
+    // Projects Portfolio: Public read, Admin write
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId);
+      allow list: if resource.data.division in ['veltriq', 'infra'];
+      allow create: if isValidId(projectId)
+        && isAdmin()
+        && isValidProject(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidProject(incoming())
+        && isValidId(projectId)
+        && isAdmin()
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['division', 'title', 'client', 'location', 'category', 'phase', 'year', 'metric', 'summary', 'imageUrl', 'featured', 'updatedAt']);
+      allow delete: if isValidId(projectId) && isAdmin();
+    }
+
+    // Careers / Jobs: Public read for open roles, Admin read all & write
+    match /jobs/{jobId} {
+      allow get: if isValidId(jobId);
+      allow list: if resource.data.status == 'open' || isAdmin();
+      allow create: if isValidId(jobId)
+        && isAdmin()
+        && isValidJob(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidJob(incoming())
+        && isValidId(jobId)
+        && isAdmin()
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['division', 'title', 'department', 'location', 'workMode', 'experience', 'summary', 'status', 'updatedAt']);
+      allow delete: if isValidId(jobId) && isAdmin();
+    }
+
+    // Gallery Photos: Public read, Admin write
+    match /gallery/{photoId} {
+      allow get: if isValidId(photoId);
+      allow list: if resource.data.division in ['veltriq', 'infra'];
+      allow create: if isValidId(photoId)
+        && isAdmin()
+        && isValidGalleryPhoto(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidGalleryPhoto(incoming())
+        && isValidId(photoId)
+        && isAdmin()
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['division', 'title', 'caption', 'location', 'category', 'imageUrl', 'year', 'updatedAt']);
+      allow delete: if isValidId(photoId) && isAdmin();
+    }
+
+    // Enquiries (PII): Public create (must start as 'new', no admin notes); Admin-only get/list/update/delete
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(enquiryId)
+        && isValidEnquiry(incoming())
+        && incoming().status == 'new'
+        && !('notes' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidEnquiry(incoming())
+        && isValidId(enquiryId)
+        && isAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt'])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['division', 'routedTo', 'status', 'notes', 'updatedAt']))
+        );
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+  }
+}

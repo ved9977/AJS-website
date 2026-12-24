@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Dynamic corporate division themes controlled via data-theme on root wrapper */
+:root,
+[data-theme="group"] {
+  --accent-primary: #0f172a;
+  --accent-primary-hover: #1e293b;
+  --accent-secondary: #0369a1;
+  --accent-subtle: #f1f5f9;
+  --accent-border: #cbd5e1;
+  --surface-canvas: #ffffff;
+  --surface-muted: #f8fafc;
+  --surface-ink: #0f172a;
+  --ink-muted: #475569;
+  --hairline: rgba(15, 23, 42, 0.08);
+  --whatsapp-accent: #15803d;
+}
+
+[data-theme="veltriq"] {
+  --accent-primary: #0369a1;
+  --accent-primary-hover: #075985;
+  --accent-secondary: #0891b2;
+  --accent-subtle: #f0f9ff;
+  --accent-border: #bae6fd;
+  --surface-canvas: #ffffff;
+  --surface-muted: #f4f8fc;
+  --surface-ink: #0c192c;
+  --ink-muted: #475569;
+  --hairline: rgba(3, 105, 161, 0.12);
+  --whatsapp-accent: #0284c7;
+}
+
+[data-theme="infra"] {
+  --accent-primary: #ea580c;
+  --accent-primary-hover: #c2410c;
+  --accent-secondary: #27272a;
+  --accent-subtle: #fff7ed;
+  --accent-border: #fed7aa;
+  --surface-canvas: #ffffff;
+  --surface-muted: #f7f7f6;
+  --surface-ink: #18181b;
+  --ink-muted: #52525b;
+  --hairline: rgba(24, 24, 27, 0.1);
+  --whatsapp-accent: #c2410c;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  color: var(--surface-ink);
+  background-color: var(--surface-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Split hero smooth compositor-friendly expansion */
+.split-panel {
+  transition: flex-grow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.split-panel-img {
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), filter 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.split-panel:hover .split-panel-img,
+.split-panel:focus-visible .split-panel-img {
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .split-panel,
+  .split-panel-img,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Crisp custom focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
