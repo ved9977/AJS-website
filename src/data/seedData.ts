@@ -99,6 +99,20 @@ export const VELTRIQ_SHOWCASE_MEDIA: ShowcaseMediaItem[] = [
     caption: 'Dedicated 24/7 helpdesk, system health monitoring, proactive updates, and security care.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_2.45.46_PM_afa43ec1.jpeg',
   },
+  {
+    id: 'vt-datacenter-management',
+    title: 'Datacenter Management',
+    category: 'Managed IT',
+    caption: 'Operations, VM & network storage, fiber cabling, redundancy, thermal care, and TIA 942 / ISO 9000 compliance.',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-25_at_10.21.01_AM_6134e7ac.jpeg',
+  },
+  {
+    id: 'vt-datacenter-maintenance',
+    title: 'Data Center Maintenance',
+    category: 'Managed IT',
+    caption: 'Keep your infrastructure running 24/7 with proactive maintenance for optimal performance and security.',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-25_at_10.21.04_AM_3d3d9773.jpeg',
+  },
 ];
 
 export interface InfraShowcaseItem {
@@ -269,6 +283,22 @@ export const SEED_SERVICES: ServiceItem[] = [
       'Staff onboarding & training',
     ],
     metricLabel: 'Direct support when you call',
+    status: 'active',
+  },
+  {
+    id: 'srv-veltriq-07',
+    division: 'veltriq',
+    order: 7,
+    title: 'Datacenter Management & Maintenance',
+    summary:
+      'Keep your server rooms and IT infrastructure running 24/7 with structured cabling, proactive hardware care, thermal and power oversight, and security compliance.',
+    capabilities: [
+      'VM & network storage, fiber testing',
+      'Patch panel setup & troubleshooting',
+      'Redundancy, electrical & thermal care',
+      'TIA 942, ISO 9000 & PII security',
+    ],
+    metricLabel: '24/7 proactive uptime & care',
     status: 'active',
   },
   // ASJ Infraprojects (4 core business activities)
@@ -595,9 +625,9 @@ export const LEADERSHIP = [
   {
     initials: 'AJ',
     name: 'Akshay Jagtap',
-    role: 'Head — ASJ Veltriq Technologies Pvt Ltd',
-    tenure: 'Legal & Technology Team',
-    bio: 'Oversees legal affairs and leads website building, school and college ERP rollouts, cloud setup, and practical IT support for local clients.',
+    role: 'Head - ASJ Group Legal Team',
+    tenure: '',
+    bio: 'Oversees legal affairs, agreements, compliance, and documentation across ASJ Group.',
   },
   {
     initials: 'AJ',

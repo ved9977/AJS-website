@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import {
   IMAGES,
   INFRA_SHOWCASE_MEDIA,
-  MACHINERY_FLEET,
   SAFETY_STANDARDS,
   type InfraShowcaseItem,
 } from '../data/seedData';
@@ -276,63 +275,8 @@ export function InfrastructureDivision({
         </div>
       </section>
 
-      {/* Machinery & Equipment Fleet */}
-      <section className="py-20 sm:py-24 bg-white border-b border-zinc-200">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-            <div className="lg:col-span-5 flex flex-col">
-              <div className="text-xs font-medium text-orange-700 mb-3">
-                Machinery &amp; Tools
-              </div>
-              <h2 className="font-display text-3xl font-bold tracking-tight text-zinc-900 mb-4 text-balance">
-                Practical equipment for everyday site work.
-              </h2>
-              <p className="text-sm text-zinc-600 leading-relaxed mb-6">
-                We bring the right machines and skilled operators for plot digging, breaking, soil
-                leveling, road rolling, and steel welding—without unnecessary overhead.
-              </p>
-              <div className="mt-auto aspect-[4/3] lg:aspect-auto lg:flex-1 overflow-hidden">
-                <MediaFrame
-                  src={IMAGES.infraMachinery}
-                  alt="ASJ Infraprojects excavator loading soil on site"
-                  division="infra"
-                  className="w-full h-full"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b-2 border-zinc-900 text-xs font-semibold text-zinc-900">
-                    <th className="py-3 pr-4">Equipment Class</th>
-                    <th className="py-3 px-4 text-right">Units</th>
-                    <th className="py-3 px-4">Primary Application</th>
-                    <th className="py-3 pl-4 text-right">Availability</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-zinc-200 text-sm">
-                  {MACHINERY_FLEET.map((row) => (
-                    <tr key={row.asset} className="hover:bg-zinc-50 transition-colors">
-                      <td className="py-3.5 pr-4 font-medium text-zinc-900">{row.asset}</td>
-                      <td className="py-3.5 px-4 text-right font-mono-tabular text-zinc-900">
-                        {row.units}
-                      </td>
-                      <td className="py-3.5 px-4 text-zinc-600">{row.deployment}</td>
-                      <td className="py-3.5 pl-4 text-right text-xs font-medium text-zinc-700 whitespace-nowrap">
-                        {row.status}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Branded Work & Service Showcase (User-Provided Posters) */}
-      <section className="py-20 sm:py-24 bg-[#f7f7f6] border-b border-zinc-200">
+      <section className="py-20 sm:py-24 bg-white border-b border-zinc-200">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-xl">

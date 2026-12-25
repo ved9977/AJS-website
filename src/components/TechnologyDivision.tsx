@@ -245,7 +245,7 @@ export function TechnologyDivision({
             <div className="flex flex-wrap p-1 bg-sky-50 border border-sky-100 self-start">
               {(
                 [
-                  { id: 'all', label: 'All (11)' },
+                  { id: 'all', label: `All (${VELTRIQ_SHOWCASE_MEDIA.length})` },
                   { id: 'AI & Automation', label: 'AI & Automation' },
                   { id: 'ERP & CRM', label: 'ERP & CRM' },
                   { id: 'Web & Cloud', label: 'Web & Cloud' },

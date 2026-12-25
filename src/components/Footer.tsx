@@ -34,6 +34,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
             <div className="text-xs text-slate-400 space-y-1 pt-1">
               <div>J-311, Mega Center, Hadapsar, Pune 411028</div>
+              <div>#211, Level 1, Datta Chowk Road, Mundhawa, Pune 411036</div>
               <div>Serving Pune &amp; nearby areas</div>
             </div>
           </div>

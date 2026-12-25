@@ -77,7 +77,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   {leader.name}
                 </h3>
                 <div className="text-xs font-medium text-sky-800 mt-1">{leader.role}</div>
-                <div className="text-xs text-slate-500 mt-0.5 mb-4">{leader.tenure}</div>
+                {leader.tenure ? (
+                  <div className="text-xs text-slate-500 mt-0.5 mb-4">{leader.tenure}</div>
+                ) : (
+                  <div className="mb-4" />
+                )}
                 <p className="text-sm text-slate-600 leading-relaxed mt-auto">{leader.bio}</p>
               </div>
             ))}

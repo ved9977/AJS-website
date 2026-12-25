@@ -438,12 +438,19 @@ export function ContactPage({ prefill }: ContactPageProps) {
             </div>
 
             <div className="border-t border-slate-200 pt-6 space-y-3">
-              <div className="text-xs font-semibold text-slate-900">Office Location</div>
+              <div className="text-xs font-semibold text-slate-900">Office Locations</div>
               <div className="text-sm text-slate-600 flex items-start gap-2.5 leading-relaxed">
                 <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-medium text-slate-900">Pune Office</div>
+                  <div className="font-medium text-slate-900">Hadapsar Office</div>
                   <div>J-311, Mega Center, Hadapsar, Pune 411028</div>
+                </div>
+              </div>
+              <div className="text-sm text-slate-600 flex items-start gap-2.5 leading-relaxed">
+                <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-medium text-slate-900">Mundhawa Office</div>
+                  <div>#211, Level 1, Datta Chowk Road, Mundhawa, Pune 411036</div>
                 </div>
               </div>
             </div>
